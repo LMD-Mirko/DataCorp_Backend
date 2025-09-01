@@ -10,6 +10,9 @@ const mongoose = require('mongoose');
 
 const clientesRouter = require('./routes/clientes');
 const peliculasRouter = require('./routes/peliculas');
+const restaurantsRouter = require('./routes/restaurants');
+const estudiantesRouter = require('./routes/estudiantes');
+const bancosRouter = require('./routes/bancos');
 const path = require('path');
 
 const app = express();
@@ -21,6 +24,9 @@ app.use(express.json()); // Parsear JSON en body
 // Rutas
 app.use('/api/clientes', clientesRouter);
 app.use('/api/peliculas', peliculasRouter);
+app.use('/api/restaurants', restaurantsRouter);
+app.use('/api/estudiantes', estudiantesRouter);
+app.use('/api/bancos', bancosRouter);
 
 // Servir archivos estáticos para un dashboard simple (public/)
 app.use(express.static(path.join(__dirname, 'public')));

@@ -45,6 +45,41 @@ async function seed() {
   await Pelicula.deleteMany({});
   const insP = await Pelicula.insertMany(peliculasSample);
   console.log(`Insertadas ${insP.length} películas de ejemplo`);
+  // Datos de ejemplo para restaurants
+  const restaurantsSample = [
+    { nombre: 'La Esquina', direccion: 'Av. Principal 123', ciudad: 'Ciudad A', telefono: '555-1234', tipo_cocina: 'Mediterránea', rating: 4.5, abierto: true },
+    { nombre: 'Sabor Local', direccion: 'Calle 45 #67', ciudad: 'Ciudad B', telefono: '555-5678', tipo_cocina: 'Comida típica', rating: 4.0, abierto: false },
+    { nombre: 'Pasta y Punto', direccion: 'Boulevard 9', ciudad: 'Ciudad A', telefono: '555-9012', tipo_cocina: 'Italiana', rating: 4.7, abierto: true }
+  ];
+
+  const Restaurant = require('../models/Restaurant');
+  await Restaurant.deleteMany({});
+  const insR = await Restaurant.insertMany(restaurantsSample);
+  console.log(`Insertados ${insR.length} restaurants de ejemplo`);
+
+  // Datos de ejemplo para estudiantes
+  const estudiantesSample = [
+    { nombre: 'Andrés Torres', edad: 20, grado: '3A', matricula: 'E2025001', promedio: 4.2 },
+    { nombre: 'Valeria Ruiz', edad: 22, grado: '4B', matricula: 'E2025002', promedio: 3.8 },
+    { nombre: 'Diego Morales', edad: 19, grado: '2C', matricula: 'E2025003', promedio: 4.5 }
+  ];
+
+  const Estudiante = require('../models/Estudiante');
+  await Estudiante.deleteMany({});
+  const insE = await Estudiante.insertMany(estudiantesSample);
+  console.log(`Insertados ${insE.length} estudiantes de ejemplo`);
+
+  // Datos de ejemplo para bancos
+  const bancosSample = [
+    { nombre: 'Banco Central', sucursales: 10, ciudad_principal: 'Ciudad A', telefono: '600-1000', activo: true },
+    { nombre: 'Caja Popular', sucursales: 3, ciudad_principal: 'Ciudad B', telefono: '600-2000', activo: true }
+  ];
+
+  const Banco = require('../models/Banco');
+  await Banco.deleteMany({});
+  const insB = await Banco.insertMany(bancosSample);
+  console.log(`Insertados ${insB.length} bancos de ejemplo`);
+
   await mongoose.disconnect();
 }
 
