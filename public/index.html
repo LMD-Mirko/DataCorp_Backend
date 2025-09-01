@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - DataCorp</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 20px; }
+    .chart-row { display:flex; gap:20px; flex-wrap:wrap; }
+    .card { background:#fff; border:1px solid #eee; padding:12px; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
+    canvas { max-width:600px; }
+  </style>
+</head>
+<body>
+  <h1>Dashboard - Clientes (español)</h1>
+  <p>Gráficos generados desde <code>/api/clientes</code>. Actualiza la página para recargar datos.</p>
+
+  <div class="chart-row">
+    <div class="card">
+      <h3>Compras por cliente (barras)</h3>
+      <canvas id="comprasPorCliente"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Distribución de edad (histograma)</h3>
+      <canvas id="histogramaEdad"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Porcentaje por rango de compras</h3>
+      <canvas id="pastelRangos"></canvas>
+    </div>
+    
+    <div class="card">
+      <h3>Top películas por vistas</h3>
+      <canvas id="peliculasVistas"></canvas>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
